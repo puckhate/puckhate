@@ -12,7 +12,6 @@ export interface SiteStats {
   verified_count: number;
   largest_donation: string | null;
   charities_donated_to: number;
-  goals_scored: number;
   ca_exchange_rate: string;
 }
 

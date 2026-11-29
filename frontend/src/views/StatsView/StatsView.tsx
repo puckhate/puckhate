@@ -6,12 +6,13 @@ import { H1 } from "@components/Headings";
 import constants from "@constants";
 import { useExchangeRate } from "@providers/ExchangeRateProvider";
 import type { Donation, PaginatedResults, SiteStats } from "@types";
+import cn from "@utils/classNames";
 import { convertFromUSD } from "@utils/currency";
 import { routeMeta } from "@utils/meta";
 import { formatAsCurrency, formatAsNumber } from "@utils/text";
 import type { MetaFunction } from "react-router";
 
-import { DonorCard, EmptyStatCard, StatCard } from "./components";
+import { DonorCard, StatCard } from "./components";
 
 export const meta: MetaFunction = () => routeMeta(constants.ROUTES.stats);
 
@@ -77,12 +78,13 @@ export default function Stats(): React.ReactNode {
   const largestDonation = stats
     ? convertFromUSD(Number(stats.largest_donation), exchangeRate, currency)
     : 0;
-  // Guard against division by zero (no donations / no goals yet)
+
+  // Guard against division by zero
   const verifiedCount = stats?.verified_count ?? 0;
-  const goalsScored = stats?.goals_scored ?? 0;
   const averageDonation = verifiedCount ? totalRaised / verifiedCount : 0;
-  const averageDonationPerGoal = goalsScored ? verifiedCount / goalsScored : 0;
-  const averageAmountPerGoal = goalsScored ? totalRaised / goalsScored : 0;
+
+  const STYLE_STAT_SMALL = "col-span-1";
+  const STYLE_STAT_LARGE = "col-span-2";
 
   return (
     <>
@@ -93,53 +95,37 @@ export default function Stats(): React.ReactNode {
           </header>
 
           <section>
-            <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
               <StatCard
                 title="Total Donations"
-                className="col-span-2 md:col-span-1"
+                className={cn(STYLE_STAT_SMALL, "max-md:order-1")}
                 valueVariant="pink"
                 value={formatAsNumber(stats?.verified_count)}
                 loading={statsLoading}
               />
               <StatCard
                 title={`Total Raised (${currency})`}
-                className="col-span-2"
+                className={cn(STYLE_STAT_LARGE, "max-md:order-3")}
                 value={formatAsCurrency(totalRaised, localeCurrency)}
+                loading={statsLoading}
+              />
+              <StatCard
+                title="Charities Supported"
+                value={formatAsNumber(stats?.charities_donated_to ?? 0)}
+                className={cn(STYLE_STAT_SMALL, "max-md:order-2")}
+                valueVariant="pink"
                 loading={statsLoading}
               />
               <StatCard
                 title={`Avg. Donation (${currency})`}
                 value={formatAsCurrency(averageDonation, localeCurrency)}
-                className="col-span-2 md:col-span-1"
-                loading={statsLoading}
-              />
-              <StatCard
-                title="Avg. Donations per Goal"
-                value={formatAsNumber(Math.round(averageDonationPerGoal))}
-                valueVariant="pink"
-                loading={statsLoading}
-              />
-              <StatCard
-                title="Charities Donated To"
-                value={formatAsNumber(stats?.charities_donated_to ?? 0)}
-                valueVariant="pink"
-                loading={statsLoading}
-              />
-              <StatCard
-                title={`Avg. Donation per Goal (${currency})`}
-                className="col-span-2 md:col-span-1"
-                value={formatAsCurrency(averageAmountPerGoal, localeCurrency)}
+                className={cn(STYLE_STAT_LARGE, "max-md:order-4")}
                 loading={statsLoading}
               />
               <StatCard
                 title="Largest Donation"
-                className="col-span-2"
+                className={cn(STYLE_STAT_LARGE, "max-md:order-5")}
                 value={formatAsCurrency(largestDonation, localeCurrency)}
-                loading={statsLoading}
-              />
-              {/* Fill the empty space left by uneven grid count */}
-              <EmptyStatCard
-                className="hidden lg:block"
                 loading={statsLoading}
               />
             </div>

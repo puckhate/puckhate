@@ -140,8 +140,8 @@ export function TableError({
         <TableRow>
           <TableCell colSpan={colSpan} className="text-center">
             <div>
-              <FaceFrownIcon className="mx-auto text-muted/20 size-12" />
-              <div role="alert" className="pt-4 text-muted">
+              <FaceFrownIcon className="text-muted/20 mx-auto size-12" />
+              <div role="alert" className="text-muted pt-4">
                 {message}
               </div>
             </div>

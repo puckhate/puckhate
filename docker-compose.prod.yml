@@ -107,9 +107,6 @@ services:
       # Nightly cleanup of orphaned charities
       ofelia.job-exec.cleanup-charities.schedule: "0 30 3 * * *" # Run at 03:30 (UTC) every day
       ofelia.job-exec.cleanup-charities.command: "uv run python manage.py cleanup_orphan_charities"
-      # Refresh the tracked player's goal total every 5 minutes
-      ofelia.job-exec.update-goals-scored.schedule: "@every 5m"
-      ofelia.job-exec.update-goals-scored.command: "uv run python manage.py update_goals_scored"
       # Hourly summary of donations that entered the approval queue
       ofelia.job-exec.hourly-email-summary.schedule: "0 0 * * * *" # Run at the top of every hour
       ofelia.job-exec.hourly-email-summary.command: "uv run python manage.py hourly_email_summary"

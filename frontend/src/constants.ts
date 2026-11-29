@@ -20,7 +20,7 @@ const META: Record<RoutePath, RouteMeta> = {
   "/": {
     title: "PUCKHATE!",
     description:
-      "Every goal #77 Britta Curl-Salemme scores becomes a donation supporting the trans community. PUCKHATE! is a fan-run donation tracker.",
+      "Every game becomes an opportunity to support the trans community. PUCKHATE! is a fan-run donation tracker.",
   },
   "/about": {
     title: "The Game Plan | PUCKHATE!",
@@ -50,7 +50,7 @@ const META: Record<RoutePath, RouteMeta> = {
   "/stats": {
     title: "Campaign Stats | PUCKHATE!",
     description:
-      "Running PUCKHATE! campaign totals — amount raised, donations reported, goals answered — alongside current league leaders.",
+      "Running PUCKHATE! campaign totals: amount raised, donations reported, and current largest donations.",
   },
   "*": {
     title: "Page Not Found | PUCKHATE!",

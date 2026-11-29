@@ -28,7 +28,7 @@ export default function DonorCard(props: DonorCardProps): React.ReactNode {
                 "text-yellow-800": rank === 3,
               })}
             />
-            <div className="font-heading text-2xl font-bold tracking-tighter text-ellipsis overflow-hidden grow">
+            <div className="font-heading grow overflow-hidden text-2xl font-bold tracking-tighter text-ellipsis">
               {name}
             </div>
           </>
@@ -53,7 +53,7 @@ export default function DonorCard(props: DonorCardProps): React.ReactNode {
         </span>
       )}
 
-      <div className="font-heading text-muted space-x-2 text-xs font-bold tracking-widest uppercase text-ellipsis overflow-hidden">
+      <div className="font-heading text-muted space-x-2 overflow-hidden text-xs font-bold tracking-widest text-ellipsis uppercase">
         {loading ? <Skeleton /> : `To ${charity}`}
       </div>
     </div>

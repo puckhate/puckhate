@@ -16,10 +16,13 @@ export default function Playbook({ charities }: PlaybookProps) {
   const Steps: Step[] = [
     {
       number: "1",
-      title: "She scores. You pick.",
+      title: "Pick a charity.",
       desc: (
         <>
-          <div>Curl lights the lamp, you pick a trans-supporting charity.</div>
+          <div>
+            Pick a trans-supporting charity to donate to every time your team
+            plays, wins, scores— or for any reason at all.
+          </div>
           <div className="mt-3">
             <CharityPickerModal charities={charities} />
           </div>

@@ -23,10 +23,10 @@ auth with `AllowAny` permission unless noted.
 
 ```json
 {
-  "verified_total": "0.00",
-  "verified_count": 0,
-  "goals_scored": 0,
-  "ca_exchange_rate": "1.0000"
+    "verified_total": "0.00",
+    "verified_count": 0,
+    "goals_scored": 0,
+    "ca_exchange_rate": "1.0000"
 }
 ```
 
@@ -44,7 +44,7 @@ donation list) without the full stats payload.
 
 ```json
 {
-  "ca_exchange_rate": "1.0000"
+    "ca_exchange_rate": "1.0000"
 }
 ```
 
@@ -58,28 +58,28 @@ All verified donations, most-recently-verified first. The response is
 
 ```json
 {
-  "count": 240,
-  "next": "https://.../api/donations/?limit=100&offset=100",
-  "previous": null,
-  "results": [
-    {
-      "id": 12,
-      "created": "2026-06-04T18:30:00Z",
-      "amount": "50.00",
-      "name": "Sam R.",
-      "charity": "Trevor Project"
-    }
-  ]
+    "count": 240,
+    "next": "https://.../api/donations/?limit=100&offset=100",
+    "previous": null,
+    "results": [
+        {
+            "id": 12,
+            "created": "2026-06-04T18:30:00Z",
+            "amount": "50.00",
+            "name": "Sam R.",
+            "charity": "Trevor Project"
+        }
+    ]
 }
 ```
 
 - `count` — total number of matching donations across all pages.
 - `next` / `previous` — URLs for the adjacent pages, or `null` at the ends.
 - `results` — the donations on the current page:
-  - `created` — when the donation was reported (ISO 8601).
-  - `amount` — donation amount (string; `DecimalField`, precision preserved).
-  - `name` — donor's display name, or `"Anonymous"` when left blank.
-  - `charity` — the attributed charity's name.
+    - `created` — when the donation was reported (ISO 8601).
+    - `amount` — donation amount (string; `DecimalField`, precision preserved).
+    - `name` — donor's display name, or `"Anonymous"` when left blank.
+    - `charity` — the attributed charity's name.
 
 No PII (receipt file, verifier) is exposed.
 
@@ -101,11 +101,11 @@ Request (JSON):
 
 ```json
 {
-  "amount": "50.00",
-  "currency": "CAD",
-  "charity": "Trevor Project",
-  "name": "Sam R.",
-  "receipt": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
+    "amount": "50.00",
+    "currency": "CAD",
+    "charity": "Trevor Project",
+    "name": "Sam R.",
+    "receipt": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
 }
 ```
 
@@ -149,8 +149,8 @@ Response (`201 Created`):
 
 ```json
 {
-  "token": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6",
-  "created": "2026-06-07T18:30:00Z"
+    "token": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6",
+    "created": "2026-06-07T18:30:00Z"
 }
 ```
 
@@ -165,11 +165,11 @@ All approved charities, alphabetical by name.
 
 ```json
 [
-  {
-    "id": 3,
-    "name": "Trevor Project",
-    "url": "https://www.thetrevorproject.org/"
-  }
+    {
+        "id": 3,
+        "name": "Trevor Project",
+        "url": "https://www.thetrevorproject.org/"
+    }
 ]
 ```
 

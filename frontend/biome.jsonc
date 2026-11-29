@@ -5,20 +5,16 @@
   "formatter": {
     "useEditorconfig": true
   },
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["clsx", "twMerge", "cn"]
+  },
   "linter": {
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      // tailwind class sorting is still in development:
-      // https://github.com/biomejs/biome/issues/1274
       "nursery": {
-        "useSortedClasses": {
-          "level": "off", // keeping off until consistent state
-          "options": {
-            "attributes": ["className"],
-            "functions": ["clsx", "twMerge", "cn"]
-          }
-        }
+        "useTailwindSortedClasses": "warn"
       }
     }
   },

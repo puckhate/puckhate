@@ -52,9 +52,10 @@ const GamePlanItems: GamePlanItem[] = [
         PWHL fans have made their feelings about transphobic and uninclusive
         views in the league clear. Our goal is to provide a positive outlet for
         fans who feel frustrated and hurt by these views. It is our belief that
-        choosing to step away from supporting a team she is on only serves to
-        remove good people from those spaces. We hope that this donation tracker
-        will help bring fans together with a common goal of good.{" "}
+        choosing to step away from supporting a team because of one vocal player
+        only serves to remove good people from those spaces. We hope that this
+        donation tracker will help bring fans together with a common goal of
+        good.{" "}
         <span className="text-heading-pink font-bold">
           We choose to answer hate with help.
         </span>

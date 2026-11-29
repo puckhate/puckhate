@@ -77,7 +77,6 @@ export default function HomeView() {
               : undefined
           }
           donations={stats?.verified_count}
-          goals={stats?.goals_scored}
           loading={statsLoading}
         />
       </Container>

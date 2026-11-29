@@ -53,13 +53,13 @@ export const FAQItems: FAQItem[] = [
     question: "How does it work?",
     answer: (
       <>
-        The idea is simple: For every goal Curl scores, fans mobilize to donate
-        to a charity of their choice and we record the progress here.
+        The idea is simple: fans mobilize to donate to a charity of their choice
+        and we record the progress here.
         <br />
         <br />
         We don't want anyone to feel constrained by these parameters. You are
         welcome to donate for any reason at all, and in any amount that feels
-        right for you. You can donate for every penalty Curl serves, or for
+        right for you. You can donate for every penalty a players serves, or for
         every point she gets, or every game she plays in. You can donate{" "}
         <em className="italic">in support</em> of another player that espouses
         inclusive views. You can donate repeatedly or just once.
@@ -96,7 +96,7 @@ export const FAQItems: FAQItem[] = [
 export default function FAQ() {
   return (
     <Container>
-      <article className="mx-auto -my-10 max-w-3xl space-y-10">
+      <article className="mx-auto -my-10 max-w-3xl space-y-10 pb-10">
         <header className="space-y-2">
           <H1>FAQ</H1>
         </header>
@@ -104,7 +104,7 @@ export default function FAQ() {
           {FAQItems.map((faq) => (
             <details
               key={faq.question}
-              className="faq-answer border-b-border-dark group mb-3 pb-3 not-last:border-b"
+              className="faq-answer border-b-border-dark group hover:bg-dark-amethyst-800/40 -mx-3 px-3 py-3 transition-colors not-last:border-b"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-left [&::-webkit-details-marker]:hidden">
                 <H2>{faq.question}</H2>
