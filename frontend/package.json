@@ -8,7 +8,9 @@
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc -b",
     "lint": "npm run typecheck && biome check . --error-on-warnings",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.6",
@@ -31,10 +33,17 @@
     "@biomejs/biome": "^2.5.5",
     "@react-router/dev": "^8.3.1",
     "@tailwindcss/vite": "^4.1.11",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
     "@types/node": "^26.0.0",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.1.7",
+    "jsdom": "^31.0.0",
+    "msw": "^3.0.4",
     "typescript": "^7.0.2",
-    "vite": "^8.0.14"
+    "vite": "^8.0.14",
+    "vitest": "^5.1.0"
   }
 }

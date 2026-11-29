@@ -1,10 +1,13 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import {
   Combobox,
   ComboboxInput,
   ComboboxOption,
   ComboboxOptions,
+  Description,
+  Field,
+  Label,
 } from "@headlessui/react";
 import { CheckIcon } from "@heroicons/react/24/outline";
 import cn from "@utils/classNames";
@@ -28,10 +31,11 @@ interface ComboboxFieldProps {
 /**
  * Formik-bound typeahead. Suggests values from `options` but never constrains
  * the user to them — whatever is typed is committed to the field, so a brand
- * new value can always be submitted. Styling and accessibility mirror
- * `TextField`: the input is labelled via `htmlFor`/`id`, help + error are wired
- * through `aria-describedby`, and `aria-invalid` / `aria-required` reflect
- * state.
+ * new value can always be submitted. Styling mirrors `TextField`.
+ *
+ * Headless UI sets the input's `aria-labelledby` and `aria-describedby` from
+ * its own `Field` context and ignores ours, so the label, help, and error use
+ * its `Label` and `Description` components.
  */
 export default function ComboboxField({
   name,
@@ -43,12 +47,7 @@ export default function ComboboxField({
 }: ComboboxFieldProps): React.ReactNode {
   const [field, meta, helpers] = useField(name);
   const [query, setQuery] = useState("");
-  const reactId = useId();
-  const inputId = `${reactId}-${name}`;
-  const helpId = `${inputId}-help`;
-  const errorId = `${inputId}-error`;
   const hasError = Boolean(meta.touched && meta.error);
-  const describedBy = cn(help && helpId, hasError && errorId) || undefined;
 
   // Only suggest once the user has started typing — an empty query shows
   // nothing, which keeps the panel hidden (see `empty:invisible` below).
@@ -58,45 +57,43 @@ export default function ComboboxField({
     : [];
 
   return (
-    <div>
+    <Field>
       <Combobox
         value={field.value}
         onChange={(value: string | null) => helpers.setValue(value ?? "")}
         onClose={() => setQuery("")}
       >
-        <label htmlFor={inputId} className="block">
-          <span className="text-body mb-1 block text-sm font-bold">
-            {label}
-            {required && (
-              <span aria-hidden="true" className="text-heading-pink">
-                {" "}
-                *
-              </span>
-            )}
-          </span>
-          <ComboboxInput
-            id={inputId}
-            placeholder={placeholder}
-            autoComplete="off"
-            aria-required={required || undefined}
-            aria-invalid={hasError || undefined}
-            aria-describedby={describedBy}
-            displayValue={(value: string) => value}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              helpers.setValue(event.target.value);
-            }}
-            onBlur={() => helpers.setTouched(true)}
-            className={cn(
-              "text-body placeholder:text-space-indigo-500 bg-dark-amethyst-800 block w-full rounded-lg border px-3 py-2 focus:ring-2 focus:outline-none",
-              hasError
-                ? "border-red-500 focus:ring-red-500"
-                : "border-border-dark focus:ring-sky-aqua-500",
-            )}
-          />
-        </label>
+        <Label className="text-body mb-1 block text-sm font-bold">
+          {label}
+          {required && (
+            <span aria-hidden="true" className="text-heading-pink">
+              {" "}
+              *
+            </span>
+          )}
+        </Label>
+        <ComboboxInput
+          placeholder={placeholder}
+          autoComplete="off"
+          aria-required={required || undefined}
+          aria-invalid={hasError || undefined}
+          displayValue={(value: string) => value}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            helpers.setValue(event.target.value);
+          }}
+          onBlur={() => helpers.setTouched(true)}
+          className={cn(
+            "text-body placeholder:text-space-indigo-500 bg-dark-amethyst-800 block w-full rounded-lg border px-3 py-2 focus:ring-2 focus:outline-none",
+            hasError
+              ? "border-red-500 focus:ring-red-500"
+              : "border-border-dark focus:ring-sky-aqua-500",
+          )}
+        />
         <ComboboxOptions
           anchor="bottom"
+          // The panel is a suggestion list, so the rest of the form stays usable
+          modal={false}
           className="border-border-dark bg-dark-amethyst-800 z-10 mt-1 max-h-60 w-(--input-width) overflow-auto rounded-lg border py-1 shadow-xl empty:invisible"
         >
           {filtered.map((option) => (
@@ -122,15 +119,13 @@ export default function ComboboxField({
         </ComboboxOptions>
       </Combobox>
       {help && (
-        <p id={helpId} className="text-muted mt-1 text-sm">
-          {help}
-        </p>
+        <Description className="text-muted mt-1 text-sm">{help}</Description>
       )}
       {hasError && (
-        <p id={errorId} role="alert" className="mt-1 text-sm text-red-400">
+        <Description role="alert" className="mt-1 text-sm text-red-400">
           {meta.error}
-        </p>
+        </Description>
       )}
-    </div>
+    </Field>
   );
 }

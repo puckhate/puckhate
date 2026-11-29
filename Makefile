@@ -50,6 +50,10 @@ manage:  ## Run an arbitrary manage.py command, e.g. make manage ARGS="createsup
 test-be:  ## Run the backend test suite, e.g. make test-be ARGS="api.tests.views"
 	$(MANAGEPY) test $(ARGS)
 
+.PHONY: test-fe
+test-fe:  ## Run the frontend test suite, e.g. make test-fe ARGS="LogDonation"
+	$(DOCKERRUNFE) npm test -- $(ARGS)
+
 .PHONY: clean
 clean:  ## Remove build artifacts and local cache
 	docker compose down --remove-orphans --rmi=local

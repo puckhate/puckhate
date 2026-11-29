@@ -1,6 +1,7 @@
 # Backend tests
 
 Backend tests use Django's built-in test runner. Tests live under `api/tests/`.
+Frontend tests are documented in [`TESTS-FRONTEND.md`](TESTS-FRONTEND.md).
 
 ## Running
 

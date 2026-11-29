@@ -128,7 +128,10 @@ export default function Modal(props: ModalProps): React.ReactNode {
             />
 
             <div className="fixed inset-0 flex flex-col items-center justify-center p-6">
-              <div className={cn("flex w-full flex-col", WIDTHS[width])}>
+              {/* The close button sits inside the panel, so clicking it is not an outside click */}
+              <DialogPanel
+                className={cn("flex w-full flex-col", WIDTHS[width])}
+              >
                 {!hideCloseButton && (
                   <motion.button
                     type="button"
@@ -149,8 +152,7 @@ export default function Modal(props: ModalProps): React.ReactNode {
                   </motion.button>
                 )}
 
-                <DialogPanel
-                  as={motion.div}
+                <motion.div
                   initial={{ opacity: 0, scale: 0.96, y: 8 }}
                   animate={{
                     opacity: 1,
@@ -181,8 +183,8 @@ export default function Modal(props: ModalProps): React.ReactNode {
                   {typeof children === "function"
                     ? children(renderProps)
                     : children}
-                </DialogPanel>
-              </div>
+                </motion.div>
+              </DialogPanel>
             </div>
           </Dialog>
         )}

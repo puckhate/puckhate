@@ -1,6 +1,6 @@
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 const proxyTarget = process.env.VITE_PROXY_TARGET || "http://localhost:8000";
 
@@ -8,7 +8,8 @@ const proxyTarget = process.env.VITE_PROXY_TARGET || "http://localhost:8000";
 export default defineConfig(({ command }) => ({
   // Built assets are served by Django + WhiteNoise under /static/; the dev server under /
   base: command === "build" ? "/static/" : "/",
-  plugins: [tailwindcss(), reactRouter()],
+  // The React Router plugin builds the app and does not run under Vitest
+  plugins: [tailwindcss(), !process.env.VITEST && reactRouter()],
   resolve: {
     tsconfigPaths: true,
   },
@@ -24,5 +25,17 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     sourcemap: command !== "build",
+  },
+  test: {
+    environment: "jsdom",
+    include: ["src/**/__tests__/**/*.test.{ts,tsx}"],
+    setupFiles: ["src/test/setup.ts"],
+    // Fixed values, so the compose environment or a local .env can't change test results
+    env: {
+      VITE_API_BASE_URL: "http://api.test",
+      VITE_SITE_URL: "https://puckhate.test",
+    },
+    clearMocks: true,
+    restoreMocks: true,
   },
 }));
