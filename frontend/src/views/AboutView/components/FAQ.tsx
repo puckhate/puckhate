@@ -59,7 +59,7 @@ export const FAQItems: FAQItem[] = [
         <br />
         We don't want anyone to feel constrained by these parameters. You are
         welcome to donate for any reason at all, and in any amount that feels
-        right for you. You can donate for every penalty a players serves, or for
+        right for you. You can donate for every penalty a player serves, or for
         every point she gets, or every game she plays in. You can donate{" "}
         <em className="italic">in support</em> of another player that espouses
         inclusive views. You can donate repeatedly or just once.
