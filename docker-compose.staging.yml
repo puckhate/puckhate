@@ -119,7 +119,6 @@ services:
       traefik.http.routers.puckhate-staging.entrypoints: "websecure"
       traefik.http.routers.puckhate-staging.rule: "Host(`staging.puckhate.com`)"
       traefik.http.routers.puckhate-staging.tls: "true"
-      traefik.http.routers.puckhate-staging.tls.certresolver: "le"
       traefik.http.routers.puckhate-staging.middlewares: "puckhate-staging-bodylimit,puckhate-staging-noindex"
       traefik.http.middlewares.puckhate-staging-bodylimit.buffering.maxRequestBodyBytes: "12582912" # Hard cap on request body size (≈12MB)
       traefik.http.middlewares.puckhate-staging-noindex.headers.customresponseheaders.X-Robots-Tag: "noindex, nofollow, noai, noimageai" # Keep staging out of search / AI indexes

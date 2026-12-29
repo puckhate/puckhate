@@ -130,7 +130,6 @@ services:
       traefik.http.routers.puckhate.entrypoints: "websecure"
       traefik.http.routers.puckhate.rule: "Host(`puckhate.com`) || Host(`www.puckhate.com`)"
       traefik.http.routers.puckhate.tls: "true"
-      traefik.http.routers.puckhate.tls.certresolver: "le"
       traefik.http.routers.puckhate.middlewares: "puckhate-redirect-www,puckhate-bodylimit"
       traefik.http.middlewares.puckhate-bodylimit.buffering.maxRequestBodyBytes: "12582912" # Hard cap on request body size (≈12MB)
     depends_on:
